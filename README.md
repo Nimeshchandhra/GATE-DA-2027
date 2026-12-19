@@ -1,29 +1,38 @@
-# 🎯 GATE DA 2027 Master Study Platform
+# GATE DA 2027 study workspace
 
-> **Your all-in-one mission control to crack GATE Data Science & Artificial Intelligence (DA) 2027.**  
-> Fully cloned and enhanced from [GateXAIML](https://gatexaiml.in/), equipped with all 9 core subjects, 59 chapters, 279 curated video lectures, offline official handbooks, interactive problem-solving arena, and an authentic TCS iON GATE Virtual Calculator replica.
+A browser-based study planner for the GATE Data Science and Artificial Intelligence paper. Watch a lecture, attach a note to a timestamp, practice questions and track revision progress from one workspace.
 
----
+**HTML · CSS · JavaScript · Browser storage · Python local server**
 
-## 🚀 Quick Start
+## Start studying
 
-You can use the platform in two ways:
+Run the launcher from the repository root with Python 3.
 
-### 1. Launch with Local Web Server (Recommended)
-Run the launcher script:
-```bash
+```sh
 python serve.py
 ```
-This starts the local web server at `http://localhost:8000/index.html` and automatically opens your browser.
 
-### 2. Direct File Open
-You can also directly double-click or open `index.html` in any modern browser (Chrome, Edge, Firefox, Brave).
+The [launcher](serve.py) opens the site in your browser, starting at [localhost:8000](http://localhost:8000/index.html) and trying another port if needed. Stop it with Ctrl+C.
 
----
+1. Pick a subject and open a lecture in theater mode. Use **Alt + →** or **Alt + ←** to move between lectures.
+2. Save a timestamped note and mark the lecture as watched.
+3. Open the practice area to work through single-choice, multiple-select or numerical questions. Review the solution and try the scientific calculator.
+4. Export notes or progress before clearing your browser data. Keep using the same browser and port to access saved progress.
 
-## 📚 Complete Scraped Curriculum (All 9 Core Subjects)
+The bundled handbooks are available locally. Embedded videos require internet access.
 
-All 9 official GATE DA subjects from GateXAIML have been scraped down to every detail:
+## Inside the application
+
+| Component | Responsibility |
+| --- | --- |
+| [Application](assets/js/app.js) | Navigation, study views and progress |
+| [Player](assets/js/player.js) | Lecture playback and study controls |
+| [Quiz](assets/js/quiz.js) | Answer checking and explanations |
+| [Calculator](assets/js/calculator.js) | Scientific calculations and memory functions |
+| [Curriculum data](data/subjects.js) | Subjects, chapters and lecture references |
+
+<details>
+<summary>Curriculum inventory · 9 subject groups, 59 chapters and 279 lectures</summary>
 
 | # | Subject | Chapters | Curated Lectures | Official Handbook PDF |
 |---|---|:---:|:---:|:---:|
@@ -38,53 +47,8 @@ All 9 official GATE DA subjects from GateXAIML have been scraped down to every d
 | 9 | **Programming in Python & DSA** | 8 | 37 | `books/GATE_DA_PYTHON.pdf` (3.8 MB) |
 | **TOTAL** | **9 Subjects** | **59 Chapters** | **279 Lectures** | **~36.6 MB of offline textbooks** |
 
----
+</details>
 
-## ⚡ Platform Features
+## Sources and scope
 
-### 1. Embedded Video Player (Two Modes)
-- **Inline Embedded Player:** Exactly like GateXAIML, click any video thumbnail on a subject page to instantly play the YouTube lecture inside the card with autoplay.
-- **Theater Mode / Focus Study Room:** Click "Theater" on any card to launch the fullscreen study experience:
-  - Responsive wide video stage with high-definition playback.
-  - Playlist drawer with auto-advancing Next / Previous lecture controls (`Alt + →` / `Alt + ←`).
-  - Watched status toggle.
-  - **Timestamped Personal Notes Pad:** Type notes while watching; they automatically save to your browser's localStorage.
-
-### 2. Offline PDF Handbook Viewer
-- Every subject includes its complete official handbook compiled for GATE DA.
-- Click **"Read Subject Handbook PDF"** to open the built-in reader modal, or click **"Download"** to save it locally.
-
-### 3. TCS iON GATE Virtual Scientific Calculator Replica
-- Since physical calculators are prohibited in GATE, students must calculate everything on the TCS iON on-screen calculator.
-- Built-in authentic replica features:
-  - Exact button layout and visual styling.
-  - Degree and Radian modes.
-  - Trigonometric, inverse (`Inv`), and hyperbolic (`Hyp`) functions.
-  - Logarithms (`ln`, `log10`), powers (`x^y`, `x^2`, `x^3`), roots (`sqrt`, `cbrt`), and factorial (`n!`).
-  - Memory registers (`MC`, `MR`, `MS`, `M+`, `M-`).
-
-### 4. Interactive Practice Arena (MCQ, MSQ, NAT)
-- Questions modeled on actual GATE DA 2024 and 2025 examination questions.
-- Single Correct (MCQ), Multiple Correct (MSQ), and Numerical Answer Type (NAT).
-- Immediate evaluation with step-by-step mathematical solutions and accepted numerical tolerance ranges.
-
-### 5. Interactive Syllabus & 4-Phase Roadmap
-- Complete topic-by-topic official syllabus checklist with persistent progress tracking.
-- Subject-wise marks weightage analysis.
-- 4-Phase strategic preparation roadmap for 2027.
-
-### 6. Formula Cheatsheets
-- Rapid revision formula cards covering Linear Algebra, Probability, Calculus, Machine Learning, and DBMS.
-
-### 7. Study Notes Journal & Progress Backup
-- Centralized notebook view for all your lecture notes.
-- One-click export to Markdown (`.md`) or JSON backup.
-
----
-
-## 🏆 Blueprint to Score 70+ Marks in GATE DA 2027
-
-1. **Phase 1 (Months 1–3):** Master Linear Algebra (Gilbert Strang), Probability Distributions (Walpole), and Python fundamentals.
-2. **Phase 2 (Months 4–6):** Conquer DBMS (Normal forms, B+ Trees, SQL) and Supervised ML (Regression, SVM, Trees).
-3. **Phase 3 (Months 7–9):** Cover Unsupervised ML (PCA, K-Means), AI Search (A*), and Algorithms.
-4. **Phase 4 (Months 10–12):** Solve PYQs, take 15+ full-length mocks, drill with the Virtual Calculator, and revise daily with the Formula Cheatsheets.
+This independent study project adapts the layout and curriculum of [GateXAIML](https://gatexaiml.in/). Its lecture links and handbook materials come from external sources. Credit for those resources belongs to their respective creators. The calculator is a practice implementation modeled on the exam interface. Consult the exam organizer for current syllabus and exam rules.
